@@ -27,7 +27,7 @@ export default function RootLayout({
       >
         <div className="w-full h-[300] flex justify-center items-center bg-[url('../public/hero-image.jpg')] bg-center bg-no-repeat bg-cover">
           <Link href={`/`}>
-          <Image src="/logo.svg" alt="Logo" width={200} height={200} />
+          <Image src="/Logo.svg" alt="Logo" width={200} height={200} />
           </Link>
           {children}
         </div>
