@@ -1,15 +1,13 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
+import { Be_Vietnam_Pro } from "next/font/google";
 import "./globals.css";
+import Image from "next/image";
+import Link from "next/link";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const veVietnamPro = Be_Vietnam_Pro({
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800", "900"],
+  variable: "--font-be-vietnam-pro",
 });
 
 export const metadata: Metadata = {
@@ -25,9 +23,15 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+        className={`${veVietnamPro.className} antialiased`}
       >
-        {children}
+        <div className="w-full h-[300] flex justify-center items-center bg-[url('../public/hero-image.jpg')] bg-center bg-no-repeat bg-cover">
+          <Link href={`/`}>
+          <Image src="/logo.svg" alt="Logo" width={200} height={200} />
+          </Link>
+          {children}
+        </div>
+
       </body>
     </html>
   );
